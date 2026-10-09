@@ -1,0 +1,3 @@
+Run the Semaphora competitor-watch loop with the `semaphora-autoresearch` skill.
+For Mailchimp, Klaviyo, Brevo, Kit, Beehiiv, Substack, Customer.io, Loops, Resend, Postmark, SendGrid, Amazon SES, Listmonk, Mautic, Keila, Dittofeed, and Plunk, check only their official pricing, docs, and changelogs: pricing model, analytics features, deliverability tooling, MCP or agent support, and data export.
+Record each fact as a dated claim. Resolve or refresh every `[verify]` marker in the local `inspirations/` notes if that folder exists. Report gaps that Semaphora should or should not fill, with a reason tied to its principles.

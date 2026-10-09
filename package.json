@@ -1,0 +1,14 @@
+{
+  "name": "semaphora",
+  "private": true,
+  "type": "module",
+  "description": "Open-source, local-first correspondence workbench. No dependencies; Node.js 22 or newer.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test 'tests/**/*.test.mjs'",
+    "check": "node scripts/check.mjs",
+    "progress": "node scripts/progress.mjs",
+    "local": "node local-edition/server.mjs"
+  }
+}

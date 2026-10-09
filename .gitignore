@@ -4,3 +4,7 @@
 *.eml
 *.zip
 *.heic
+research/
+inspirations/
+node_modules/
+!tests/fixtures/**/*.csv

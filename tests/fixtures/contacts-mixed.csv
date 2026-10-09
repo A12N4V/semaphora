@@ -1,0 +1,7 @@
+email,first_name,last_name,status
+ada@example.com,Ada,Lovelace,subscribed
+ADA@example.com,Ada,Duplicate,subscribed
+not-an-email,Bad,Address,subscribed
+,No,Email,subscribed
+grace@example.org,Grace,Hopper,unsubscribed
+alan@example.net,Alan,,subscribed

@@ -1,0 +1,2 @@
+Run the Semaphora claims-verify loop with the `semaphora-autoresearch` skill.
+Read `research/ledger.jsonl`. Select up to 15 claims that are `unverified`, `contested`, or `verified` but checked more than 90 days ago, prioritizing those whose `affects` field names a built criterion. For each, open the cited source this run, quote the evidence or mark it `stale` or `contested`, and run one refutation search. Append updated records (never rewrite history) and summarize what changed.

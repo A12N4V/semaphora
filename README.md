@@ -33,6 +33,18 @@ docker compose -f compose.local.yaml up --build
 
 Then open `http://127.0.0.1:8787`. The first version audits CSV contact lists and creates downloadable clean-list and findings reports. It has no database or mail-sending service. The app binds to the local machine only. See [LOCAL-EDITION.md](LOCAL-EDITION.md) for supported checks, data handling, limitations, and the roadmap.
 
+## Development
+
+Semaphora has no dependencies. With Node.js 22 or newer:
+
+```sh
+npm run check      # syntax, docs links, skill and agent definitions, all tests
+npm run progress   # buildout progress by milestone
+npm run local      # start Semaphora Local on 127.0.0.1:8787
+```
+
+The milestone plan, agent teams, and research loops are described in [BUILDOUT.md](BUILDOUT.md).
+
 ## Design
 
 The banner dither adapts the 8×8 Bayer ordered screen and luminance stretch from Homonin's `homonin-landing/apps/web/src/components/ethics/DitherCanvas.tsx`. JetBrains Mono is bundled locally from `projects/homonin/assets/fonts/jetbrains-mono/` under the SIL Open Font License 1.1. See `assets/fonts/OFL.txt`.

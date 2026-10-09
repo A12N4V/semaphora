@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -47,7 +47,7 @@ async function readJson(req) {
   catch { throw Object.assign(new Error('Request body must be valid JSON.'), { status: 400 }); }
 }
 
-function parseCsv(source) {
+export function parseCsv(source) {
   const matrix = [];
   let row = [], field = '', quoted = false;
   const text = source.replace(/^\uFEFF/, '');
@@ -106,7 +106,7 @@ function nameFor(record, headers) {
   return find(/^(name|full name)$/i) || [find(/^first[_ ]?name$/i), find(/^last[_ ]?name$/i)].filter(Boolean).join(' ') || '—';
 }
 
-function analyze(source, chosenEmailHeader) {
+export function analyze(source, chosenEmailHeader) {
   const { headers, rows } = parseCsv(source);
   const emailHeader = headers.find((header) => header.toLocaleLowerCase() === String(chosenEmailHeader || '').trim().toLocaleLowerCase())
     || headers.find((header) => emailHeaderPattern.test(header));
@@ -148,7 +148,7 @@ function analyze(source, chosenEmailHeader) {
   return { headers, emailHeader, metrics, findings, cleanRows, rows: normalizedRows };
 }
 
-const server = createServer(async (req, res) => {
+export const server = createServer(async (req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
   if (req.method === 'GET' && url.pathname === '/') {
     res.writeHead(302, { Location: '/local-edition/', 'Cache-Control': 'no-store' }); res.end(); return;
@@ -178,6 +178,8 @@ const server = createServer(async (req, res) => {
   json(res, 404, { error: 'Not found.' });
 });
 
-server.listen(PORT, HOST, () => {
-  process.stdout.write(`Semaphora Local listening at http://${HOST}:${PORT}\n`);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  server.listen(PORT, HOST, () => {
+    process.stdout.write(`Semaphora Local listening at http://${HOST}:${PORT}\n`);
+  });
+}
