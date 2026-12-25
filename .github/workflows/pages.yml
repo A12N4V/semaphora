@@ -1,0 +1,34 @@
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      # Count visits on the published site. The token is a repo secret, so forks and local copies skip this.
+      - name: Add the visit counter
+        env:
+          CF_BEACON_TOKEN: ${{ secrets.CF_BEACON_TOKEN }}
+        run: |
+          [ -n "$CF_BEACON_TOKEN" ] || exit 0
+          find . -name '*.html' -exec perl -0pi -e 's#</body>(?!.*</body>)#<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\x27{"token":"$ENV{CF_BEACON_TOKEN}"}\x27></script>\n</body>#s' {} +
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
